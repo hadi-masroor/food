@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:food/screens/home/home_screen.dart';
+import 'package:food/screens/login/login_screen.dart';
 
 class SplashScreen extends StatefulWidget {
   static const String routeName = '/splashScreen'; 
@@ -11,11 +11,19 @@ class SplashScreen extends StatefulWidget {
 }
 
 class _SplashScreenState extends State<SplashScreen> {
+  bool isLoading = true;
   @override
   void initState() {
    
     // TODO: implement initState
     super.initState();
+
+    Future.delayed(Duration(seconds: 2),() {
+      setState(() {
+        isLoading =false;
+        Navigator.pushAndRemoveUntil(context, MaterialPageRoute(builder: (context) => LoginScreen(),), (route) => false);
+      });
+    },);
     
   }
   @override
@@ -23,11 +31,24 @@ class _SplashScreenState extends State<SplashScreen> {
     
     return Scaffold(
       body: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          Center(child: Text('Splash'),),
-          IconButton(onPressed: (){
-            Navigator.pushNamed(context, HomeScreen.routeName);
-          }, icon: Icon(Icons.ads_click)),
+          if(isLoading) ...[
+            Center(child: Text('{LOGO APP FOOD}')),
+            SizedBox(height: 24,),
+            CircularProgressIndicator(
+              color: Colors.green,
+              strokeWidth: 5,
+              
+            ),
+           // LinearProgressIndicator(),
+            
+            
+
+
+          ],
+          
         ],
       ),
       
